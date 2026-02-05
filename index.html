@@ -1,0 +1,3136 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Artisan Roast - Premium single-origin coffee beans, ethically sourced and expertly roasted for the perfect cup."
+    />
+    <meta
+      name="keywords"
+      content="coffee, artisan coffee, single origin, specialty coffee, coffee subscription"
+    />
+    <title>Artisan Roast | Premium Single-Origin Coffee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-cream: #f7f3ee;
+        --color-espresso: #2c1810;
+        --color-caramel: #c4956a;
+        --color-mocha: #8b6f5c;
+        --color-latte: #e8ded4;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .font-display {
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      .font-body {
+        font-family: "Outfit", system-ui, sans-serif;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--color-cream);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-mocha);
+        border-radius: 4px;
+      }
+
+      /* 3D Coffee Cup */
+      .coffee-cup-3d {
+        perspective: 1000px;
+        transform-style: preserve-3d;
+      }
+
+      .cup-wrapper {
+        transform-style: preserve-3d;
+        animation: floatCup 6s ease-in-out infinite;
+      }
+
+      @keyframes floatCup {
+        0%,
+        100% {
+          transform: translateY(0) rotateY(0deg) rotateX(5deg);
+        }
+        25% {
+          transform: translateY(-15px) rotateY(10deg) rotateX(8deg);
+        }
+        50% {
+          transform: translateY(-5px) rotateY(0deg) rotateX(3deg);
+        }
+        75% {
+          transform: translateY(-20px) rotateY(-10deg) rotateX(7deg);
+        }
+      }
+
+      .cup-body {
+        position: relative;
+        width: 180px;
+        height: 200px;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f5f0eb 50%,
+          #e8e0d8 100%
+        );
+        border-radius: 0 0 50% 50% / 0 0 30% 30%;
+        box-shadow:
+          inset -20px -10px 40px rgba(0, 0, 0, 0.1),
+          inset 10px 10px 20px rgba(255, 255, 255, 0.8),
+          20px 30px 60px rgba(44, 24, 16, 0.3),
+          0 10px 30px rgba(196, 149, 106, 0.2);
+        transform-style: preserve-3d;
+      }
+
+      .cup-body::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        height: 160px;
+        background: linear-gradient(
+          180deg,
+          #3d2317 0%,
+          #5c3d2e 20%,
+          #4a2f20 40%,
+          #3d2317 100%
+        );
+        border-radius: 50%;
+        transform: rotateX(85deg) translateZ(5px);
+        box-shadow:
+          inset 0 0 30px rgba(0, 0, 0, 0.5),
+          0 0 20px rgba(61, 35, 23, 0.3);
+      }
+
+      .cup-body::after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 40px;
+        background: radial-gradient(
+          ellipse,
+          rgba(255, 255, 255, 0.4) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        filter: blur(5px);
+      }
+
+      .cup-handle {
+        position: absolute;
+        right: -35px;
+        top: 40px;
+        width: 45px;
+        height: 80px;
+        border: 12px solid transparent;
+        border-right-color: #f5f0eb;
+        border-radius: 0 50px 50px 0;
+        box-shadow:
+          8px 0 15px rgba(44, 24, 16, 0.2),
+          inset -5px 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .steam {
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+      }
+
+      .steam-line {
+        width: 3px;
+        height: 50px;
+        background: linear-gradient(
+          to top,
+          rgba(255, 255, 255, 0.6),
+          transparent
+        );
+        border-radius: 50%;
+        animation: steam 2s ease-in-out infinite;
+        filter: blur(2px);
+      }
+
+      .steam-line:nth-child(2) {
+        animation-delay: 0.3s;
+        height: 60px;
+      }
+      .steam-line:nth-child(3) {
+        animation-delay: 0.6s;
+        height: 45px;
+      }
+
+      @keyframes steam {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(0) scaleX(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: translateY(-20px) scaleX(1.5);
+        }
+      }
+
+      /* 3D Coffee Bag */
+      .coffee-bag-3d {
+        perspective: 1200px;
+        cursor: grab;
+      }
+
+      .coffee-bag-3d:active {
+        cursor: grabbing;
+      }
+
+      .bag-wrapper {
+        transform-style: preserve-3d;
+        transition: transform 0.1s ease-out;
+      }
+
+      .bag-front {
+        width: 200px;
+        height: 280px;
+        background: linear-gradient(
+          180deg,
+          #2c1810 0%,
+          #3d2518 50%,
+          #2c1810 100%
+        );
+        border-radius: 8px 8px 20px 20px;
+        position: relative;
+        box-shadow:
+          20px 30px 50px rgba(44, 24, 16, 0.4),
+          inset 0 0 30px rgba(0, 0, 0, 0.3);
+        transform-style: preserve-3d;
+      }
+
+      .bag-front::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        background: linear-gradient(180deg, #c4956a 0%, #a67c52 100%);
+        border-radius: 8px 8px 0 0;
+      }
+
+      .bag-label {
+        position: absolute;
+        top: 60px;
+        left: 20px;
+        right: 20px;
+        bottom: 30px;
+        background: var(--color-cream);
+        border-radius: 4px;
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .bag-beans {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 5px;
+      }
+
+      .bean {
+        width: 25px;
+        height: 35px;
+        background: radial-gradient(
+          ellipse at 30% 30%,
+          #5c3d2e 0%,
+          #3d2518 50%,
+          #2c1810 100%
+        );
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.3);
+        animation: floatBean 3s ease-in-out infinite;
+      }
+
+      .bean::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(10deg);
+        width: 2px;
+        height: 60%;
+        background: linear-gradient(to bottom, #1a0f0a, transparent, #1a0f0a);
+        border-radius: 50%;
+      }
+
+      .bean:nth-child(2) {
+        animation-delay: 0.5s;
+        transform: rotate(-15deg);
+      }
+      .bean:nth-child(3) {
+        animation-delay: 1s;
+        transform: rotate(20deg);
+      }
+
+      @keyframes floatBean {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(10deg);
+        }
+      }
+
+      /* Parallax sections */
+      .parallax-section {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .parallax-bg {
+        position: absolute;
+        inset: -50px;
+        background-size: cover;
+        background-position: center;
+        will-change: transform;
+      }
+
+      /* Review carousel */
+      .review-track {
+        display: flex;
+        gap: 30px;
+        animation: scrollReviews 30s linear infinite;
+      }
+
+      .review-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes scrollReviews {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Button styles */
+      .btn-primary {
+        background: linear-gradient(135deg, #c4956a 0%, #a67c52 100%);
+        color: white;
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(196, 149, 106, 0.4);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(196, 149, 106, 0.5);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--color-espresso);
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        border: 2px solid var(--color-espresso);
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: var(--color-espresso);
+        color: white;
+      }
+
+      /* Product cards */
+      .product-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 40px rgba(44, 24, 16, 0.1);
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(44, 24, 16, 0.2);
+      }
+
+      /* Navigation */
+      .nav-link {
+        position: relative;
+        color: var(--color-espresso);
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--color-caramel);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Cart badge */
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--color-caramel);
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.3s ease;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+        }
+        70% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Subscription cards */
+      .sub-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sub-card.featured {
+        border-color: var(--color-caramel);
+        transform: scale(1.05);
+      }
+
+      .sub-card.featured::before {
+        content: "Most Popular";
+        position: absolute;
+        top: 20px;
+        right: -30px;
+        background: var(--color-caramel);
+        color: white;
+        padding: 5px 40px;
+        font-size: 12px;
+        font-weight: 600;
+        transform: rotate(45deg);
+      }
+
+      .sub-card:hover {
+        box-shadow: 0 20px 60px rgba(44, 24, 16, 0.15);
+      }
+
+      /* Blog cards */
+      .blog-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(44, 24, 16, 0.15);
+      }
+
+      .blog-card:hover .blog-image {
+        transform: scale(1.05);
+      }
+
+      .blog-image {
+        transition: transform 0.5s ease;
+      }
+
+      /* Toast notification */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--color-espresso);
+        color: white;
+        padding: 16px 24px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 10px 40px rgba(44, 24, 16, 0.3);
+        transform: translateX(150%);
+        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 1000;
+      }
+
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      /* Cart sidebar */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 24, 16, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 998;
+      }
+
+      .cart-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 420px;
+        max-width: 100%;
+        height: 100%;
+        background: white;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cart-sidebar.show {
+        transform: translateX(0);
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 24, 16, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        padding: 20px;
+      }
+
+      .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 24px;
+        max-width: 500px;
+        width: 100%;
+        max-height: 90%;
+        overflow-y: auto;
+        transform: scale(0.9) translateY(20px);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .modal-overlay.show .modal-content {
+        transform: scale(1) translateY(0);
+      }
+
+      /* Mobile menu */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-cream);
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 997;
+        padding: 100px 30px 30px;
+      }
+
+      .mobile-menu.show {
+        transform: translateX(0);
+      }
+
+      /* Loading spinner */
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Grain texture overlay */
+      .grain-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        z-index: 9999;
+      }
+
+      /* Scroll animations */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Form styles */
+      .form-input {
+        width: 100%;
+        padding: 14px 20px;
+        border: 2px solid var(--color-latte);
+        border-radius: 12px;
+        font-family: "Outfit", sans-serif;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--color-caramel);
+        box-shadow: 0 0 0 4px rgba(196, 149, 106, 0.1);
+      }
+
+      .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238B6F5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 18px;
+        padding-right: 50px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .cup-body {
+          width: 140px;
+          height: 160px;
+        }
+
+        .bag-front {
+          width: 160px;
+          height: 220px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cup-body {
+          width: 120px;
+          height: 140px;
+        }
+
+        .cup-handle {
+          right: -28px;
+          top: 30px;
+          width: 35px;
+          height: 60px;
+          border-width: 10px;
+        }
+
+        .bag-front {
+          width: 140px;
+          height: 190px;
+        }
+
+        .sub-card.featured {
+          transform: scale(1);
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body
+    class="h-full font-body"
+    style="background: var(--color-cream); color: var(--color-espresso)"
+  >
+    <div id="app" class="h-full overflow-auto">
+      <!-- Grain overlay for premium feel -->
+      <div class="grain-overlay"></div>
+      <!-- Navigation -->
+      <nav
+        id="main-nav"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        style="background: transparent"
+      >
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-full flex items-center justify-center"
+                style="background: var(--color-espresso)"
+              >
+                <svg
+                  viewbox="0 0 24 24"
+                  class="w-7 h-7"
+                  fill="none"
+                  stroke="#C4956A"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"
+                  />
+                  <path d="M6 1v3M10 1v3M14 1v3" />
+                </svg>
+              </div>
+              <span
+                id="nav-brand"
+                class="font-display text-2xl font-semibold"
+                style="color: var(--color-espresso)"
+                >Artisan Roast</span
+              >
+            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-10">
+              <a href="#products" class="nav-link">Shop</a>
+              <a href="#story" class="nav-link">Our Story</a>
+              <a href="#subscriptions" class="nav-link">Subscribe</a>
+              <a href="#blog" class="nav-link">Journal</a>
+              <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+              <button
+                onclick="openSearch()"
+                class="p-2 rounded-full transition hover:bg-white/50"
+                aria-label="Search"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewbox="0 0 24 24"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              </button>
+              <button
+                onclick="openCart()"
+                class="p-2 rounded-full transition hover:bg-white/50 relative"
+                aria-label="Shopping cart"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M6 6h15l-1.5 9h-12z" />
+                  <circle cx="9" cy="20" r="1" />
+                  <circle cx="18" cy="20" r="1" />
+                  <path d="M6 6L5 3H2" /></svg
+                ><span id="cart-count" class="cart-badge hidden">0</span>
+              </button>
+              <button
+                onclick="toggleMobileMenu()"
+                class="lg:hidden p-2 rounded-full transition hover:bg-white/50"
+                aria-label="Menu"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu">
+        <button
+          onclick="toggleMobileMenu()"
+          class="absolute top-6 right-6 p-2"
+          aria-label="Close menu"
+        >
+          <svg
+            class="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewbox="0 0 24 24"
+          >
+            <path d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="flex flex-col gap-8 text-2xl font-display">
+          <a
+            href="#products"
+            onclick="toggleMobileMenu()"
+            class="hover:text-[#C4956A] transition"
+            >Shop</a
+          >
+          <a
+            href="#story"
+            onclick="toggleMobileMenu()"
+            class="hover:text-[#C4956A] transition"
+            >Our Story</a
+          >
+          <a
+            href="#subscriptions"
+            onclick="toggleMobileMenu()"
+            class="hover:text-[#C4956A] transition"
+            >Subscribe</a
+          >
+          <a
+            href="#blog"
+            onclick="toggleMobileMenu()"
+            class="hover:text-[#C4956A] transition"
+            >Journal</a
+          >
+          <a
+            href="#contact"
+            onclick="toggleMobileMenu()"
+            class="hover:text-[#C4956A] transition"
+            >Contact</a
+          >
+        </div>
+      </div>
+      <!-- Hero Section -->
+      <section
+        class="min-h-screen relative flex items-center overflow-hidden"
+        style="
+          background: linear-gradient(
+            135deg,
+            #f7f3ee 0%,
+            #e8ded4 50%,
+            #f7f3ee 100%
+          );
+        "
+      >
+        <!-- Decorative elements -->
+        <div
+          class="absolute top-20 left-10 w-64 h-64 rounded-full opacity-20"
+          style="
+            background: radial-gradient(circle, #c4956a 0%, transparent 70%);
+          "
+        ></div>
+        <div
+          class="absolute bottom-20 right-20 w-96 h-96 rounded-full opacity-10"
+          style="
+            background: radial-gradient(circle, #8b6f5c 0%, transparent 70%);
+          "
+        ></div>
+        <div
+          class="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-12 items-center relative z-10"
+        >
+          <div class="fade-up">
+            <span
+              class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6"
+              style="
+                background: rgba(196, 149, 106, 0.2);
+                color: var(--color-mocha);
+              "
+            >
+              ✦ Ethically Sourced • Single Origin
+            </span>
+            <h1
+              id="hero-title"
+              class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+              style="color: var(--color-espresso)"
+            >
+              Craft Your<br />
+              Perfect Cup
+            </h1>
+            <p
+              id="hero-subtitle"
+              class="text-lg md:text-xl mb-8 max-w-lg"
+              style="color: var(--color-mocha)"
+            >
+              Discover exceptional single-origin beans, roasted to perfection.
+              From farm to cup, every sip tells a story.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#products" class="btn-primary">Shop Now</a>
+              <a href="#story" class="btn-secondary">Our Story</a>
+            </div>
+            <!-- Stats -->
+            <div class="flex gap-12 mt-12">
+              <div>
+                <div
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-caramel)"
+                >
+                  12+
+                </div>
+                <div class="text-sm" style="color: var(--color-mocha)">
+                  Origin Countries
+                </div>
+              </div>
+              <div>
+                <div
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-caramel)"
+                >
+                  50K+
+                </div>
+                <div class="text-sm" style="color: var(--color-mocha)">
+                  Happy Customers
+                </div>
+              </div>
+              <div>
+                <div
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-caramel)"
+                >
+                  100%
+                </div>
+                <div class="text-sm" style="color: var(--color-mocha)">
+                  Organic Beans
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 3D Coffee Cup -->
+          <div
+            class="flex justify-center items-center fade-up"
+            style="animation-delay: 0.2s"
+          >
+            <div class="coffee-cup-3d">
+              <div class="cup-wrapper">
+                <div class="cup-body">
+                  <div class="cup-handle"></div>
+                  <div class="steam">
+                    <div class="steam-line"></div>
+                    <div class="steam-line"></div>
+                    <div class="steam-line"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div
+          class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce"
+        >
+          <span class="text-sm" style="color: var(--color-mocha)">Scroll</span>
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="#8B6F5C"
+            stroke-width="2"
+            viewbox="0 0 24 24"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </section>
+      <!-- Products Section -->
+      <section id="products" class="py-24" style="background: white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-up">
+            <span
+              class="text-sm font-medium tracking-wider uppercase"
+              style="color: var(--color-caramel)"
+              >Our Collection</span
+            >
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold mt-3"
+              style="color: var(--color-espresso)"
+            >
+              Shop Our Coffee
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto" style="color: var(--color-mocha)">
+              Each bag is carefully sourced and roasted to bring out the unique
+              flavors of its origin.
+            </p>
+          </div>
+          <!-- Product filters -->
+          <div class="flex flex-wrap justify-center gap-4 mb-12 fade-up">
+            <button
+              onclick="filterProducts('all')"
+              class="filter-btn active px-6 py-2 rounded-full font-medium transition"
+              style="background: var(--color-espresso); color: white"
+            >
+              All
+            </button>
+            <button
+              onclick="filterProducts('light')"
+              class="filter-btn px-6 py-2 rounded-full font-medium transition"
+              style="
+                background: var(--color-latte);
+                color: var(--color-espresso);
+              "
+            >
+              Light Roast
+            </button>
+            <button
+              onclick="filterProducts('medium')"
+              class="filter-btn px-6 py-2 rounded-full font-medium transition"
+              style="
+                background: var(--color-latte);
+                color: var(--color-espresso);
+              "
+            >
+              Medium Roast
+            </button>
+            <button
+              onclick="filterProducts('dark')"
+              class="filter-btn px-6 py-2 rounded-full font-medium transition"
+              style="
+                background: var(--color-latte);
+                color: var(--color-espresso);
+              "
+            >
+              Dark Roast
+            </button>
+          </div>
+          <!-- Products grid -->
+          <div
+            id="products-grid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            <!-- Products will be rendered here -->
+          </div>
+        </div>
+      </section>
+      <!-- Our Story Section with Parallax -->
+      <section
+        id="story"
+        class="parallax-section py-32 relative overflow-hidden"
+        style="background: var(--color-espresso)"
+      >
+        <div
+          class="parallax-bg"
+          style="
+            background:
+              linear-gradient(
+                180deg,
+                rgba(44, 24, 16, 0.95) 0%,
+                rgba(44, 24, 16, 0.8) 100%
+              ),
+              url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2720%27 cy=%2730%27 r=%272%27 fill=%27%23C4956A%27 opacity=%270.1%27/%3E%3Ccircle cx=%2770%27 cy=%2760%27 r=%273%27 fill=%27%23C4956A%27 opacity=%270.1%27/%3E%3Ccircle cx=%2740%27 cy=%2780%27 r=%271.5%27 fill=%27%23C4956A%27 opacity=%270.1%27/%3E%3C/svg%3E&quot;);
+          "
+        ></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- 3D Coffee Bag -->
+            <div class="flex justify-center fade-up">
+              <div
+                class="coffee-bag-3d"
+                id="coffee-bag"
+                onmousedown="startDrag(event)"
+                onmousemove="onDrag(event)"
+                onmouseup="endDrag()"
+                onmouseleave="endDrag()"
+                ontouchstart="startDrag(event)"
+                ontouchmove="onDrag(event)"
+                ontouchend="endDrag()"
+              >
+                <div class="bag-wrapper" id="bag-wrapper">
+                  <div class="bag-front">
+                    <div class="bag-label">
+                      <svg
+                        viewbox="0 0 24 24"
+                        class="w-10 h-10 mb-2"
+                        fill="none"
+                        stroke="#2C1810"
+                        stroke-width="1.5"
+                      >
+                        <path
+                          d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"
+                        /></svg
+                      ><span
+                        class="font-display text-xl font-bold"
+                        style="color: var(--color-espresso)"
+                        >Artisan Roast</span
+                      >
+                      <span
+                        class="text-xs mt-1"
+                        style="color: var(--color-mocha)"
+                        >Single Origin</span
+                      >
+                      <span
+                        class="text-xs font-medium mt-3 px-3 py-1 rounded-full"
+                        style="
+                          background: var(--color-latte);
+                          color: var(--color-espresso);
+                        "
+                        >Ethiopia Yirgacheffe</span
+                      >
+                    </div>
+                    <div class="bag-beans">
+                      <div class="bean"></div>
+                      <div class="bean"></div>
+                      <div class="bean"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fade-up" style="animation-delay: 0.2s">
+              <span
+                class="text-sm font-medium tracking-wider uppercase"
+                style="color: var(--color-caramel)"
+                >Since 2015</span
+              >
+              <h2
+                id="story-title"
+                class="font-display text-4xl md:text-5xl font-bold mt-3 text-white"
+              >
+                Our Story
+              </h2>
+              <p
+                id="story-text"
+                class="mt-6 text-lg leading-relaxed"
+                style="color: var(--color-latte)"
+              >
+                Born from a passion for exceptional coffee, Artisan Roast began
+                as a small roastery in Portland. Our founder, after traveling
+                through the coffee highlands of Ethiopia and Colombia, knew that
+                great coffee could change lives—both for the farmers who grow it
+                and the people who drink it.
+              </p>
+              <p
+                class="mt-4 text-lg leading-relaxed"
+                style="color: var(--color-latte)"
+              >
+                Today, we work directly with farmers across 12 countries,
+                ensuring fair wages and sustainable practices. Every bean is
+                carefully selected and roasted in small batches to bring out its
+                unique character.
+              </p>
+              <div class="grid grid-cols-3 gap-6 mt-10">
+                <div
+                  class="text-center p-4 rounded-2xl"
+                  style="background: rgba(196, 149, 106, 0.1)"
+                >
+                  <div class="text-3xl mb-2">🌱</div>
+                  <div class="font-medium text-white">Sustainable</div>
+                  <div class="text-xs mt-1" style="color: var(--color-latte)">
+                    Farming Practices
+                  </div>
+                </div>
+                <div
+                  class="text-center p-4 rounded-2xl"
+                  style="background: rgba(196, 149, 106, 0.1)"
+                >
+                  <div class="text-3xl mb-2">🤝</div>
+                  <div class="font-medium text-white">Fair Trade</div>
+                  <div class="text-xs mt-1" style="color: var(--color-latte)">
+                    Direct Partnerships
+                  </div>
+                </div>
+                <div
+                  class="text-center p-4 rounded-2xl"
+                  style="background: rgba(196, 149, 106, 0.1)"
+                >
+                  <div class="text-3xl mb-2">☕</div>
+                  <div class="font-medium text-white">Small Batch</div>
+                  <div class="text-xs mt-1" style="color: var(--color-latte)">
+                    Fresh Roasted
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Reviews Section -->
+      <section
+        class="py-24 overflow-hidden"
+        style="background: var(--color-cream)"
+      >
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+          <div class="text-center fade-up">
+            <span
+              class="text-sm font-medium tracking-wider uppercase"
+              style="color: var(--color-caramel)"
+              >Testimonials</span
+            >
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold mt-3"
+              style="color: var(--color-espresso)"
+            >
+              What Our Customers Say
+            </h2>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="review-track" id="review-track">
+            <!-- Reviews will be duplicated for infinite scroll -->
+          </div>
+        </div>
+      </section>
+      <!-- Subscription Section -->
+      <section id="subscriptions" class="py-24" style="background: white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 fade-up">
+            <span
+              class="text-sm font-medium tracking-wider uppercase"
+              style="color: var(--color-caramel)"
+              >Never Run Out</span
+            >
+            <h2
+              class="font-display text-4xl md:text-5xl font-bold mt-3"
+              style="color: var(--color-espresso)"
+            >
+              Coffee Subscriptions
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto" style="color: var(--color-mocha)">
+              Fresh coffee delivered to your door. Pause or cancel anytime.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Starter Plan -->
+            <div class="sub-card fade-up">
+              <div class="text-4xl mb-4">☕</div>
+              <h3
+                class="font-display text-2xl font-bold mb-2"
+                style="color: var(--color-espresso)"
+              >
+                Starter
+              </h3>
+              <p class="text-sm mb-6" style="color: var(--color-mocha)">
+                Perfect for casual drinkers
+              </p>
+              <div class="mb-6">
+                <span
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-espresso)"
+                  >$18</span
+                >
+                <span class="text-sm" style="color: var(--color-mocha)"
+                  >/month</span
+                >
+              </div>
+              <ul class="text-left space-y-3 mb-8">
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>250g bag monthly</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Free shipping</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Roast preference</span>
+                </li>
+              </ul>
+              <button
+                onclick="selectSubscription('starter')"
+                class="btn-secondary w-full"
+              >
+                Get Started
+              </button>
+            </div>
+            <!-- Coffee Lover Plan -->
+            <div
+              class="sub-card featured fade-up"
+              style="animation-delay: 0.1s"
+            >
+              <div class="text-4xl mb-4">☕☕</div>
+              <h3
+                class="font-display text-2xl font-bold mb-2"
+                style="color: var(--color-espresso)"
+              >
+                Coffee Lover
+              </h3>
+              <p class="text-sm mb-6" style="color: var(--color-mocha)">
+                For the daily coffee ritual
+              </p>
+              <div class="mb-6">
+                <span
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-espresso)"
+                  >$32</span
+                >
+                <span class="text-sm" style="color: var(--color-mocha)"
+                  >/month</span
+                >
+              </div>
+              <ul class="text-left space-y-3 mb-8">
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>500g bag monthly</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Free express shipping</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>New origin each month</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Tasting notes card</span>
+                </li>
+              </ul>
+              <button
+                onclick="selectSubscription('lover')"
+                class="btn-primary w-full"
+              >
+                Get Started
+              </button>
+            </div>
+            <!-- Connoisseur Plan -->
+            <div class="sub-card fade-up" style="animation-delay: 0.2s">
+              <div class="text-4xl mb-4">☕☕☕</div>
+              <h3
+                class="font-display text-2xl font-bold mb-2"
+                style="color: var(--color-espresso)"
+              >
+                Connoisseur
+              </h3>
+              <p class="text-sm mb-6" style="color: var(--color-mocha)">
+                The ultimate coffee experience
+              </p>
+              <div class="mb-6">
+                <span
+                  class="font-display text-4xl font-bold"
+                  style="color: var(--color-espresso)"
+                  >$58</span
+                >
+                <span class="text-sm" style="color: var(--color-mocha)"
+                  >/month</span
+                >
+              </div>
+              <ul class="text-left space-y-3 mb-8">
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>1kg bag monthly</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Free express shipping</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Rare micro-lot access</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>Brewing guide booklet</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    class="w-5 h-5 flex-shrink-0"
+                    fill="none"
+                    stroke="#C4956A"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                  >
+                    <path d="M5 13l4 4L19 7" /></svg
+                  ><span>10% off all purchases</span>
+                </li>
+              </ul>
+              <button
+                onclick="selectSubscription('connoisseur')"
+                class="btn-secondary w-full"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Blog Section -->
+      <section id="blog" class="py-24" style="background: var(--color-cream)">
+        <div class="max-w-7xl mx-auto px-6">
+          <div
+            class="flex flex-col md:flex-row md:items-end md:justify-between mb-12"
+          >
+            <div class="fade-up">
+              <span
+                class="text-sm font-medium tracking-wider uppercase"
+                style="color: var(--color-caramel)"
+                >The Journal</span
+              >
+              <h2
+                class="font-display text-4xl md:text-5xl font-bold mt-3"
+                style="color: var(--color-espresso)"
+              >
+                Coffee Stories
+              </h2>
+            </div>
+            <a
+              href="#"
+              class="text-sm font-medium mt-4 md:mt-0 flex items-center gap-2 hover:gap-3 transition-all"
+              style="color: var(--color-caramel)"
+            >
+              View All Articles
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewbox="0 0 24 24"
+              >
+                <path d="M9 5l7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Blog Post 1 -->
+            <article class="blog-card fade-up">
+              <div
+                class="aspect-[4/3] overflow-hidden"
+                style="
+                  background: linear-gradient(135deg, #c4956a 0%, #8b6f5c 100%);
+                "
+              >
+                <div
+                  class="blog-image w-full h-full flex items-center justify-center text-6xl"
+                >
+                  ☕
+                </div>
+              </div>
+              <div class="p-6">
+                <div
+                  class="flex items-center gap-3 text-sm mb-3"
+                  style="color: var(--color-mocha)"
+                >
+                  <span>Brewing Guides</span> <span>•</span>
+                  <span>5 min read</span>
+                </div>
+                <h3
+                  class="font-display text-xl font-bold mb-2"
+                  style="color: var(--color-espresso)"
+                >
+                  The Perfect Pour Over: A Step-by-Step Guide
+                </h3>
+                <p class="text-sm" style="color: var(--color-mocha)">
+                  Master the art of pour over coffee with our detailed brewing
+                  guide...
+                </p>
+              </div>
+            </article>
+            <!-- Blog Post 2 -->
+            <article class="blog-card fade-up" style="animation-delay: 0.1s">
+              <div
+                class="aspect-[4/3] overflow-hidden"
+                style="
+                  background: linear-gradient(135deg, #8b6f5c 0%, #2c1810 100%);
+                "
+              >
+                <div
+                  class="blog-image w-full h-full flex items-center justify-center text-6xl"
+                >
+                  🌍
+                </div>
+              </div>
+              <div class="p-6">
+                <div
+                  class="flex items-center gap-3 text-sm mb-3"
+                  style="color: var(--color-mocha)"
+                >
+                  <span>Origin Stories</span> <span>•</span>
+                  <span>8 min read</span>
+                </div>
+                <h3
+                  class="font-display text-xl font-bold mb-2"
+                  style="color: var(--color-espresso)"
+                >
+                  Ethiopia: The Birthplace of Coffee
+                </h3>
+                <p class="text-sm" style="color: var(--color-mocha)">
+                  Explore the rich history and unique flavors of Ethiopian
+                  coffee...
+                </p>
+              </div>
+            </article>
+            <!-- Blog Post 3 -->
+            <article class="blog-card fade-up" style="animation-delay: 0.2s">
+              <div
+                class="aspect-[4/3] overflow-hidden"
+                style="
+                  background: linear-gradient(135deg, #e8ded4 0%, #c4956a 100%);
+                "
+              >
+                <div
+                  class="blog-image w-full h-full flex items-center justify-center text-6xl"
+                >
+                  🫘
+                </div>
+              </div>
+              <div class="p-6">
+                <div
+                  class="flex items-center gap-3 text-sm mb-3"
+                  style="color: var(--color-mocha)"
+                >
+                  <span>Coffee Science</span> <span>•</span>
+                  <span>6 min read</span>
+                </div>
+                <h3
+                  class="font-display text-xl font-bold mb-2"
+                  style="color: var(--color-espresso)"
+                >
+                  Light vs Dark Roast: What's the Difference?
+                </h3>
+                <p class="text-sm" style="color: var(--color-mocha)">
+                  Understand how roast levels affect flavor, caffeine, and
+                  more...
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Newsletter Section -->
+      <section
+        class="py-20"
+        style="
+          background: linear-gradient(
+            135deg,
+            var(--color-caramel) 0%,
+            #a67c52 100%
+          );
+        "
+      >
+        <div class="max-w-3xl mx-auto px-6 text-center">
+          <h2
+            class="font-display text-3xl md:text-4xl font-bold text-white mb-4"
+          >
+            Join the Coffee Club
+          </h2>
+          <p class="text-white/80 mb-8">
+            Subscribe for brewing tips, new arrivals, and exclusive offers.
+          </p>
+          <form
+            id="newsletter-form"
+            onsubmit="handleNewsletter(event)"
+            class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
+          >
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              placeholder="Enter your email"
+              required
+              class="flex-1 px-6 py-4 rounded-full text-[var(--color-espresso)] focus:outline-none focus:ring-4 focus:ring-white/30"
+            />
+            <button
+              type="submit"
+              class="px-8 py-4 rounded-full font-medium transition"
+              style="background: var(--color-espresso); color: white"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </section>
+      <!-- Contact Section -->
+      <section id="contact" class="py-24" style="background: white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16">
+            <div class="fade-up">
+              <span
+                class="text-sm font-medium tracking-wider uppercase"
+                style="color: var(--color-caramel)"
+                >Get in Touch</span
+              >
+              <h2
+                class="font-display text-4xl md:text-5xl font-bold mt-3 mb-6"
+                style="color: var(--color-espresso)"
+              >
+                Contact Us
+              </h2>
+              <p class="mb-8" style="color: var(--color-mocha)">
+                Have questions about our coffee, subscriptions, or wholesale
+                inquiries? We'd love to hear from you.
+              </p>
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                    style="background: var(--color-latte)"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="#2C1810"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-medium"
+                      style="color: var(--color-espresso)"
+                    >
+                      Visit Our Roastery
+                    </h4>
+                    <p style="color: var(--color-mocha)">
+                      Artisan Lane, Ethiopia, AA
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                    style="background: var(--color-latte)"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="#2C1810"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-medium"
+                      style="color: var(--color-espresso)"
+                    >
+                      Email Us
+                    </h4>
+                    <p style="color: var(--color-mocha)">
+                      pumpkincoder44@gmail.com
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                    style="background: var(--color-latte)"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="#2C1810"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-medium"
+                      style="color: var(--color-espresso)"
+                    >
+                      Call Us
+                    </h4>
+                    <p style="color: var(--color-mocha)">+251 909-- ----</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fade-up" style="animation-delay: 0.2s">
+              <form
+                id="contact-form"
+                onsubmit="handleContact(event)"
+                class="space-y-6 p-8 rounded-3xl"
+                style="background: var(--color-cream)"
+              >
+                <div>
+                  <label
+                    for="contact-name"
+                    class="block text-sm font-medium mb-2"
+                    style="color: var(--color-espresso)"
+                    >Name</label
+                  >
+                  <input
+                    type="text"
+                    id="contact-name"
+                    required
+                    class="form-input"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="contact-email"
+                    class="block text-sm font-medium mb-2"
+                    style="color: var(--color-espresso)"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    id="contact-email"
+                    required
+                    class="form-input"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="contact-subject"
+                    class="block text-sm font-medium mb-2"
+                    style="color: var(--color-espresso)"
+                    >Subject</label
+                  >
+                  <select
+                    id="contact-subject"
+                    required
+                    class="form-input form-select"
+                  >
+                    <option value="">Select a topic</option>
+                    <option value="order">Order Inquiry</option>
+                    <option value="subscription">Subscription Help</option>
+                    <option value="wholesale">Wholesale</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="contact-message"
+                    class="block text-sm font-medium mb-2"
+                    style="color: var(--color-espresso)"
+                    >Message</label
+                  >
+                  <textarea
+                    id="contact-message"
+                    rows="4"
+                    required
+                    class="form-input"
+                    style="resize: none"
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Footer -->
+      <footer style="background: var(--color-espresso)">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+            <div class="col-span-2 md:col-span-1">
+              <div class="flex items-center gap-3 mb-6">
+                <div
+                  class="w-10 h-10 rounded-full flex items-center justify-center"
+                  style="background: var(--color-caramel)"
+                >
+                  <svg
+                    viewbox="0 0 24 24"
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"
+                    />
+                  </svg>
+                </div>
+                <span class="font-display text-xl font-semibold text-white"
+                  >Artisan Roast</span
+                >
+              </div>
+              <p class="text-sm mb-6" style="color: var(--color-latte)">
+                Exceptional coffee, ethically sourced and expertly roasted since
+                2015.
+              </p>
+              <div class="flex gap-4">
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full flex items-center justify-center transition hover:opacity-80"
+                  style="background: rgba(255, 255, 255, 0.1)"
+                  aria-label="Instagram"
+                >
+                  <svg class="w-5 h-5" fill="white" viewbox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                    /></svg
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full flex items-center justify-center transition hover:opacity-80"
+                  style="background: rgba(255, 255, 255, 0.1)"
+                  aria-label="Twitter"
+                >
+                  <svg class="w-5 h-5" fill="white" viewbox="0 0 24 24">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                    /></svg
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full flex items-center justify-center transition hover:opacity-80"
+                  style="background: rgba(255, 255, 255, 0.1)"
+                  aria-label="Facebook"
+                >
+                  <svg class="w-5 h-5" fill="white" viewbox="0 0 24 24">
+                    <path
+                      d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-white mb-4">Shop</h4>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >All Coffee</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Light Roast</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Medium Roast</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Dark Roast</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Equipment</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-medium text-white mb-4">Company</h4>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >About Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Sustainability</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Wholesale</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Careers</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Press</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-medium text-white mb-4">Support</h4>
+              <ul class="space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Contact</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >FAQ</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Shipping</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Returns</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-sm transition hover:text-white"
+                    style="color: var(--color-latte)"
+                    >Track Order</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4"
+          >
+            <p class="text-sm" style="color: var(--color-latte)">
+              © 2026 Artisan Roast. All rights reserved.
+            </p>
+            <div class="flex gap-6">
+              <a
+                href="#"
+                class="text-sm transition hover:text-white"
+                style="color: var(--color-latte)"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-sm transition hover:text-white"
+                style="color: var(--color-latte)"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-sm transition hover:text-white"
+                style="color: var(--color-latte)"
+                >Accessibility</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Cart Overlay -->
+      <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+      <!-- Cart Sidebar -->
+      <aside id="cart-sidebar" class="cart-sidebar" aria-label="Shopping cart">
+        <div class="p-6 border-b" style="border-color: var(--color-latte)">
+          <div class="flex justify-between items-center">
+            <h2
+              class="font-display text-2xl font-bold"
+              style="color: var(--color-espresso)"
+            >
+              Your Cart
+            </h2>
+            <button
+              onclick="closeCart()"
+              class="p-2 rounded-full transition"
+              style="background: var(--color-latte)"
+              aria-label="Close cart"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewbox="0 0 24 24"
+              >
+                <path d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+          <!-- Cart items will be rendered here -->
+        </div>
+        <div
+          id="cart-footer"
+          class="p-6 border-t"
+          style="border-color: var(--color-latte); background: white"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <span class="font-medium" style="color: var(--color-mocha)"
+              >Subtotal</span
+            >
+            <span
+              id="cart-total"
+              class="font-display text-2xl font-bold"
+              style="color: var(--color-espresso)"
+              >$0.00</span
+            >
+          </div>
+          <p class="text-sm mb-4" style="color: var(--color-mocha)">
+            Shipping calculated at checkout
+          </p>
+          <button
+            onclick="proceedToCheckout()"
+            class="btn-primary w-full"
+            id="checkout-btn"
+          >
+            Checkout
+          </button>
+        </div>
+      </aside>
+      <!-- Product Modal -->
+      <div id="product-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <div id="modal-body">
+            <!-- Product details will be rendered here -->
+          </div>
+        </div>
+      </div>
+      <!-- Toast Notification -->
+      <div id="toast" class="toast font-body">
+        <svg
+          class="w-5 h-5 flex-shrink-0"
+          fill="none"
+          stroke="#C4956A"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+        >
+          <path d="M5 13l4 4L19 7" /></svg
+        ><span id="toast-message">Added to cart!</span>
+      </div>
+    </div>
+    <script>
+      // =====================
+      // Configuration & State
+      // =====================
+
+      const defaultConfig = {
+        brand_name: "Artisan Roast",
+        hero_title: "Craft Your Perfect Cup",
+        hero_subtitle:
+          "Discover exceptional single-origin beans, roasted to perfection. From farm to cup, every sip tells a story.",
+        story_title: "Our Story",
+        story_text:
+          "Born from a passion for exceptional coffee, Artisan Roast began as a small roastery in Portland. Our founder, after traveling through the coffee highlands of Ethiopia and Colombia, knew that great coffee could change lives—both for the farmers who grow it and the people who drink it.",
+        background_color: "#F7F3EE",
+        surface_color: "#FFFFFF",
+        text_color: "#2C1810",
+        primary_action_color: "#C4956A",
+        secondary_action_color: "#8B6F5C",
+        font_family: "Cormorant Garamond",
+        font_size: 16,
+      };
+
+      let config = { ...defaultConfig };
+      let cartItems = [];
+      let currentFilter = "all";
+
+      // Product Data
+      const products = [
+        {
+          id: "eth-yirg",
+          name: "Ethiopia Yirgacheffe",
+          origin: "Ethiopia",
+          roast: "light",
+          price: 22,
+          description:
+            "Bright and fruity with notes of blueberry, lemon, and jasmine. A complex and elegant cup.",
+          tastingNotes: ["Blueberry", "Lemon", "Jasmine", "Honey"],
+          altitude: "1,700-2,200m",
+          process: "Washed",
+          emoji: "🫐",
+        },
+        {
+          id: "col-huila",
+          name: "Colombia Huila",
+          origin: "Colombia",
+          roast: "medium",
+          price: 20,
+          description:
+            "Balanced and smooth with notes of caramel, red apple, and milk chocolate.",
+          tastingNotes: ["Caramel", "Red Apple", "Chocolate", "Citrus"],
+          altitude: "1,500-1,800m",
+          process: "Washed",
+          emoji: "🍎",
+        },
+        {
+          id: "guat-antigua",
+          name: "Guatemala Antigua",
+          origin: "Guatemala",
+          roast: "medium",
+          price: 21,
+          description:
+            "Rich and full-bodied with notes of dark chocolate, spice, and subtle smokiness.",
+          tastingNotes: ["Dark Chocolate", "Spice", "Orange", "Almond"],
+          altitude: "1,500-1,700m",
+          process: "Washed",
+          emoji: "🍫",
+        },
+        {
+          id: "sum-mandheling",
+          name: "Sumatra Mandheling",
+          origin: "Indonesia",
+          roast: "dark",
+          price: 23,
+          description:
+            "Earthy and bold with notes of tobacco, cedar, and dark chocolate. Low acidity.",
+          tastingNotes: ["Tobacco", "Cedar", "Dark Chocolate", "Herbs"],
+          altitude: "1,100-1,600m",
+          process: "Wet-Hulled",
+          emoji: "🌲",
+        },
+        {
+          id: "ken-aa",
+          name: "Kenya AA",
+          origin: "Kenya",
+          roast: "light",
+          price: 25,
+          description:
+            "Vibrant and wine-like with intense notes of blackcurrant, tomato, and brown sugar.",
+          tastingNotes: ["Blackcurrant", "Tomato", "Brown Sugar", "Wine"],
+          altitude: "1,700-2,100m",
+          process: "Washed",
+          emoji: "🍇",
+        },
+        {
+          id: "braz-santos",
+          name: "Brazil Santos",
+          origin: "Brazil",
+          roast: "dark",
+          price: 18,
+          description:
+            "Nutty and sweet with notes of roasted peanut, milk chocolate, and subtle fruit.",
+          tastingNotes: ["Peanut", "Chocolate", "Caramel", "Subtle Fruit"],
+          altitude: "800-1,200m",
+          process: "Natural",
+          emoji: "🥜",
+        },
+      ];
+
+      // Reviews Data
+      const reviews = [
+        {
+          name: "Sarah M.",
+          location: "Portland, OR",
+          rating: 5,
+          text: "The Ethiopia Yirgacheffe is absolutely incredible. Best coffee I've ever had at home!",
+          avatar: "👩‍🦰",
+        },
+        {
+          name: "James K.",
+          location: "Seattle, WA",
+          rating: 5,
+          text: "Finally found a subscription service that actually delivers fresh, quality coffee. Never going back.",
+          avatar: "👨",
+        },
+        {
+          name: "Emily R.",
+          location: "San Francisco, CA",
+          rating: 5,
+          text: "The attention to detail is remarkable. Every bag tells the story of its origin.",
+          avatar: "👩",
+        },
+        {
+          name: "Michael T.",
+          location: "Denver, CO",
+          rating: 5,
+          text: "Their Colombian Huila has become my morning ritual. Perfectly balanced every time.",
+          avatar: "👨‍🦱",
+        },
+        {
+          name: "Lisa P.",
+          location: "Austin, TX",
+          rating: 5,
+          text: "Love that they work directly with farmers. Great coffee with a conscience!",
+          avatar: "👩‍🦳",
+        },
+        {
+          name: "David W.",
+          location: "Chicago, IL",
+          rating: 5,
+          text: "The freshness is unmatched. You can taste the difference immediately.",
+          avatar: "🧔",
+        },
+      ];
+
+      // =====================
+      // Data SDK Integration
+      // =====================
+
+      const dataHandler = {
+        onDataChanged(data) {
+          cartItems = data.filter((item) => item.type === "cart_item");
+          renderCart();
+          updateCartBadge();
+        },
+      };
+
+      // =====================
+      // Element SDK Integration
+      // =====================
+
+      async function initializeApp() {
+        // Initialize Data SDK
+        if (window.dataSdk) {
+          const result = await window.dataSdk.init(dataHandler);
+          if (!result.isOk) {
+            console.error("Failed to initialize Data SDK");
+          }
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (newConfig) => {
+              config = { ...defaultConfig, ...newConfig };
+              applyConfig();
+            },
+            mapToCapabilities: (cfg) => ({
+              recolorables: [
+                {
+                  get: () =>
+                    cfg.background_color || defaultConfig.background_color,
+                  set: (value) => {
+                    cfg.background_color = value;
+                    window.elementSdk.setConfig({ background_color: value });
+                  },
+                },
+                {
+                  get: () => cfg.surface_color || defaultConfig.surface_color,
+                  set: (value) => {
+                    cfg.surface_color = value;
+                    window.elementSdk.setConfig({ surface_color: value });
+                  },
+                },
+                {
+                  get: () => cfg.text_color || defaultConfig.text_color,
+                  set: (value) => {
+                    cfg.text_color = value;
+                    window.elementSdk.setConfig({ text_color: value });
+                  },
+                },
+                {
+                  get: () =>
+                    cfg.primary_action_color ||
+                    defaultConfig.primary_action_color,
+                  set: (value) => {
+                    cfg.primary_action_color = value;
+                    window.elementSdk.setConfig({
+                      primary_action_color: value,
+                    });
+                  },
+                },
+                {
+                  get: () =>
+                    cfg.secondary_action_color ||
+                    defaultConfig.secondary_action_color,
+                  set: (value) => {
+                    cfg.secondary_action_color = value;
+                    window.elementSdk.setConfig({
+                      secondary_action_color: value,
+                    });
+                  },
+                },
+              ],
+              borderables: [],
+              fontEditable: {
+                get: () => cfg.font_family || defaultConfig.font_family,
+                set: (value) => {
+                  cfg.font_family = value;
+                  window.elementSdk.setConfig({ font_family: value });
+                },
+              },
+              fontSizeable: {
+                get: () => cfg.font_size || defaultConfig.font_size,
+                set: (value) => {
+                  cfg.font_size = value;
+                  window.elementSdk.setConfig({ font_size: value });
+                },
+              },
+            }),
+            mapToEditPanelValues: (cfg) =>
+              new Map([
+                ["brand_name", cfg.brand_name || defaultConfig.brand_name],
+                ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+                [
+                  "hero_subtitle",
+                  cfg.hero_subtitle || defaultConfig.hero_subtitle,
+                ],
+                ["story_title", cfg.story_title || defaultConfig.story_title],
+                ["story_text", cfg.story_text || defaultConfig.story_text],
+              ]),
+          });
+
+          if (window.elementSdk.config) {
+            config = { ...defaultConfig, ...window.elementSdk.config };
+          }
+        }
+
+        // Initial render
+        applyConfig();
+        renderProducts();
+        renderReviews();
+        setupScrollAnimations();
+        setupNavScroll();
+      }
+
+      function applyConfig() {
+        const baseSize = config.font_size || defaultConfig.font_size;
+        const fontFamily = config.font_family || defaultConfig.font_family;
+
+        // Apply text content
+        const navBrand = document.getElementById("nav-brand");
+        if (navBrand)
+          navBrand.textContent = config.brand_name || defaultConfig.brand_name;
+
+        const heroTitle = document.getElementById("hero-title");
+        if (heroTitle)
+          heroTitle.innerHTML = (
+            config.hero_title || defaultConfig.hero_title
+          ).replace(/\n/g, "<br>");
+
+        const heroSubtitle = document.getElementById("hero-subtitle");
+        if (heroSubtitle)
+          heroSubtitle.textContent =
+            config.hero_subtitle || defaultConfig.hero_subtitle;
+
+        const storyTitle = document.getElementById("story-title");
+        if (storyTitle)
+          storyTitle.textContent =
+            config.story_title || defaultConfig.story_title;
+
+        const storyText = document.getElementById("story-text");
+        if (storyText)
+          storyText.textContent = config.story_text || defaultConfig.story_text;
+
+        // Apply font family to display elements
+        document.querySelectorAll(".font-display").forEach((el) => {
+          el.style.fontFamily = `${fontFamily}, Georgia, serif`;
+        });
+
+        // Apply font sizes proportionally
+        document.querySelectorAll("h1").forEach((el) => {
+          el.style.fontSize = `${baseSize * 3.5}px`;
+        });
+        document.querySelectorAll("h2").forEach((el) => {
+          el.style.fontSize = `${baseSize * 2.5}px`;
+        });
+        document.querySelectorAll("h3").forEach((el) => {
+          el.style.fontSize = `${baseSize * 1.5}px`;
+        });
+        document.querySelectorAll("p, li, span").forEach((el) => {
+          if (!el.classList.contains("font-display")) {
+            el.style.fontSize = `${baseSize}px`;
+          }
+        });
+      }
+
+      // =====================
+      // Product Functions
+      // =====================
+
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        if (!grid) return;
+
+        const filtered =
+          currentFilter === "all"
+            ? products
+            : products.filter((p) => p.roast === currentFilter);
+
+        grid.innerHTML = filtered
+          .map(
+            (product, index) => `
+        <div class="product-card fade-up" style="animation-delay: ${index * 0.1}s;">
+          <div class="aspect-square flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, var(--color-latte) 0%, var(--color-cream) 100%);">
+            <span class="text-8xl">${product.emoji}</span>
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-medium capitalize" style="background: ${product.roast === "light" ? "#FEF3C7" : product.roast === "medium" ? "#E8DED4" : "#2C1810"}; color: ${product.roast === "dark" ? "white" : "#2C1810"};">
+              ${product.roast} Roast
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="font-display text-xl font-bold" style="color: var(--color-espresso);">${product.name}</h3>
+                <p class="text-sm" style="color: var(--color-mocha);">${product.origin}</p>
+              </div>
+              <span class="font-display text-xl font-bold" style="color: var(--color-caramel);">$${product.price}</span>
+            </div>
+            <p class="text-sm mb-4 line-clamp-2" style="color: var(--color-mocha);">${product.description}</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              ${product.tastingNotes
+                .slice(0, 3)
+                .map(
+                  (note) => `
+                <span class="px-2 py-1 rounded-full text-xs" style="background: var(--color-latte); color: var(--color-espresso);">${note}</span>
+              `,
+                )
+                .join("")}
+            </div>
+            <div class="flex gap-3">
+              <button onclick="openProductModal('${product.id}')" class="flex-1 py-3 rounded-full font-medium transition border-2 text-center" style="border-color: var(--color-espresso); color: var(--color-espresso);">
+                View Details
+              </button>
+              <button onclick="quickAddToCart('${product.id}')" class="btn-primary py-3 px-6" aria-label="Add to cart">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 6v12M6 12h12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        // Trigger animations
+        setTimeout(() => {
+          document.querySelectorAll("#products-grid .fade-up").forEach((el) => {
+            el.classList.add("visible");
+          });
+        }, 100);
+      }
+
+      function filterProducts(filter) {
+        currentFilter = filter;
+
+        // Update active button
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.style.background = "var(--color-latte)";
+          btn.style.color = "var(--color-espresso)";
+        });
+        event.target.style.background = "var(--color-espresso)";
+        event.target.style.color = "white";
+
+        renderProducts();
+      }
+
+      function openProductModal(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const modalBody = document.getElementById("modal-body");
+        modalBody.innerHTML = `
+        <div class="aspect-video flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-latte) 0%, var(--color-cream) 100%);">
+          <span class="text-9xl">${product.emoji}</span>
+        </div>
+        <div class="p-8">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span class="text-sm font-medium capitalize px-3 py-1 rounded-full" style="background: var(--color-latte); color: var(--color-espresso);">${product.roast} Roast</span>
+              <h2 class="font-display text-3xl font-bold mt-3" style="color: var(--color-espresso);">${product.name}</h2>
+              <p class="text-sm" style="color: var(--color-mocha);">${product.origin}</p>
+            </div>
+            <span class="font-display text-3xl font-bold" style="color: var(--color-caramel);">$${product.price}</span>
+          </div>
+          
+          <p class="mb-6" style="color: var(--color-mocha);">${product.description}</p>
+          
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl" style="background: var(--color-cream);">
+              <span class="text-xs font-medium" style="color: var(--color-mocha);">Altitude</span>
+              <p class="font-medium" style="color: var(--color-espresso);">${product.altitude}</p>
+            </div>
+            <div class="p-4 rounded-xl" style="background: var(--color-cream);">
+              <span class="text-xs font-medium" style="color: var(--color-mocha);">Process</span>
+              <p class="font-medium" style="color: var(--color-espresso);">${product.process}</p>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <span class="text-sm font-medium" style="color: var(--color-espresso);">Tasting Notes</span>
+            <div class="flex flex-wrap gap-2 mt-2">
+              ${product.tastingNotes
+                .map(
+                  (note) => `
+                <span class="px-3 py-1 rounded-full text-sm" style="background: var(--color-latte); color: var(--color-espresso);">${note}</span>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+          
+          <div class="space-y-4 mb-6">
+            <div>
+              <label for="modal-size" class="block text-sm font-medium mb-2" style="color: var(--color-espresso);">Size</label>
+              <select id="modal-size" class="form-input form-select">
+                <option value="250">250g - $${product.price}</option>
+                <option value="500">500g - $${Math.round(product.price * 1.8)}</option>
+                <option value="1000">1kg - $${Math.round(product.price * 3.2)}</option>
+              </select>
+            </div>
+            <div>
+              <label for="modal-grind" class="block text-sm font-medium mb-2" style="color: var(--color-espresso);">Grind</label>
+              <select id="modal-grind" class="form-input form-select">
+                <option value="whole">Whole Bean</option>
+                <option value="espresso">Espresso</option>
+                <option value="filter">Filter</option>
+                <option value="french">French Press</option>
+              </select>
+            </div>
+          </div>
+          
+          <button onclick="addToCartFromModal('${product.id}')" class="btn-primary w-full flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      `;
+
+        document.getElementById("product-modal").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(e) {
+        if (e && e.target !== e.currentTarget) return;
+        document.getElementById("product-modal").classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      // =====================
+      // Cart Functions
+      // =====================
+
+      async function quickAddToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        if (cartItems.length >= 999) {
+          showToast("Cart is full. Please remove some items.");
+          return;
+        }
+
+        const cartItem = {
+          id: `cart-${Date.now()}`,
+          type: "cart_item",
+          productId: product.id,
+          productName: product.name,
+          productPrice: product.price,
+          quantity: 1,
+          size: "250",
+          grind: "whole",
+          createdAt: new Date().toISOString(),
+        };
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(cartItem);
+          if (result.isOk) {
+            showToast(`${product.name} added to cart!`);
+          } else {
+            showToast("Failed to add item. Please try again.");
+          }
+        } else {
+          cartItems.push(cartItem);
+          renderCart();
+          updateCartBadge();
+          showToast(`${product.name} added to cart!`);
+        }
+      }
+
+      async function addToCartFromModal(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        if (cartItems.length >= 999) {
+          showToast("Cart is full. Please remove some items.");
+          return;
+        }
+
+        const size = document.getElementById("modal-size").value;
+        const grind = document.getElementById("modal-grind").value;
+
+        const priceMultiplier =
+          size === "500" ? 1.8 : size === "1000" ? 3.2 : 1;
+
+        const cartItem = {
+          id: `cart-${Date.now()}`,
+          type: "cart_item",
+          productId: product.id,
+          productName: product.name,
+          productPrice: Math.round(product.price * priceMultiplier),
+          quantity: 1,
+          size: size,
+          grind: grind,
+          createdAt: new Date().toISOString(),
+        };
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(cartItem);
+          if (result.isOk) {
+            closeModal({ target: { currentTarget: true } });
+            document.getElementById("product-modal").classList.remove("show");
+            document.body.style.overflow = "";
+            showToast(`${product.name} added to cart!`);
+            openCart();
+          } else {
+            showToast("Failed to add item. Please try again.");
+          }
+        } else {
+          cartItems.push(cartItem);
+          renderCart();
+          updateCartBadge();
+          document.getElementById("product-modal").classList.remove("show");
+          document.body.style.overflow = "";
+          showToast(`${product.name} added to cart!`);
+          openCart();
+        }
+      }
+
+      function renderCart() {
+        const cartContainer = document.getElementById("cart-items");
+        const cartFooter = document.getElementById("cart-footer");
+
+        if (cartItems.length === 0) {
+          cartContainer.innerHTML = `
+          <div class="flex flex-col items-center justify-center h-full text-center">
+            <span class="text-6xl mb-4">☕</span>
+            <h3 class="font-display text-xl font-bold mb-2" style="color: var(--color-espresso);">Your cart is empty</h3>
+            <p class="text-sm mb-6" style="color: var(--color-mocha);">Add some delicious coffee to get started!</p>
+            <button onclick="closeCart()" class="btn-secondary">Continue Shopping</button>
+          </div>
+        `;
+          cartFooter.style.display = "none";
+          return;
+        }
+
+        cartFooter.style.display = "block";
+
+        let total = 0;
+
+        cartContainer.innerHTML = cartItems
+          .map((item) => {
+            const product = products.find((p) => p.id === item.productId);
+            const itemTotal = item.productPrice * item.quantity;
+            total += itemTotal;
+
+            const grindLabels = {
+              whole: "Whole Bean",
+              espresso: "Espresso",
+              filter: "Filter",
+              french: "French Press",
+            };
+
+            return `
+          <div class="flex gap-4 pb-4 mb-4 border-b" style="border-color: var(--color-latte);" data-cart-id="${item.__backendId || item.id}">
+            <div class="w-20 h-20 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--color-cream);">
+              <span class="text-3xl">${product?.emoji || "☕"}</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-medium" style="color: var(--color-espresso);">${item.productName}</h4>
+                  <p class="text-xs" style="color: var(--color-mocha);">${item.size}g • ${grindLabels[item.grind] || item.grind}</p>
+                </div>
+                <button onclick="removeFromCart('${item.__backendId || item.id}')" class="p-1 rounded-full transition hover:bg-red-50" style="color: var(--color-mocha);" aria-label="Remove item">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex justify-between items-center mt-2">
+                <div class="flex items-center gap-2">
+                  <button onclick="updateQuantity('${item.__backendId || item.id}', -1)" class="w-7 h-7 rounded-full flex items-center justify-center transition" style="background: var(--color-latte);" aria-label="Decrease quantity">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12H4"/></svg>
+                  </button>
+                  <span class="w-6 text-center font-medium">${item.quantity}</span>
+                  <button onclick="updateQuantity('${item.__backendId || item.id}', 1)" class="w-7 h-7 rounded-full flex items-center justify-center transition" style="background: var(--color-latte);" aria-label="Increase quantity">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+                  </button>
+                </div>
+                <span class="font-medium" style="color: var(--color-espresso);">$${itemTotal}</span>
+              </div>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+
+        document.getElementById("cart-total").textContent =
+          `$${total.toFixed(2)}`;
+      }
+
+      async function updateQuantity(itemId, change) {
+        const item = cartItems.find((i) => (i.__backendId || i.id) === itemId);
+        if (!item) return;
+
+        const newQuantity = item.quantity + change;
+
+        if (newQuantity <= 0) {
+          removeFromCart(itemId);
+          return;
+        }
+
+        if (window.dataSdk && item.__backendId) {
+          item.quantity = newQuantity;
+          const result = await window.dataSdk.update(item);
+          if (!result.isOk) {
+            showToast("Failed to update quantity.");
+          }
+        } else {
+          item.quantity = newQuantity;
+          renderCart();
+        }
+      }
+
+      async function removeFromCart(itemId) {
+        const item = cartItems.find((i) => (i.__backendId || i.id) === itemId);
+        if (!item) return;
+
+        if (window.dataSdk && item.__backendId) {
+          const result = await window.dataSdk.delete(item);
+          if (!result.isOk) {
+            showToast("Failed to remove item.");
+          }
+        } else {
+          cartItems = cartItems.filter((i) => i.id !== itemId);
+          renderCart();
+          updateCartBadge();
+        }
+      }
+
+      function updateCartBadge() {
+        const badge = document.getElementById("cart-count");
+        const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      function openCart() {
+        document.getElementById("cart-overlay").classList.add("show");
+        document.getElementById("cart-sidebar").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCart() {
+        document.getElementById("cart-overlay").classList.remove("show");
+        document.getElementById("cart-sidebar").classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      function proceedToCheckout() {
+        showToast("Demo: Checkout would process your order!");
+      }
+
+      // =====================
+      // Reviews Functions
+      // =====================
+
+      function renderReviews() {
+        const track = document.getElementById("review-track");
+        if (!track) return;
+
+        const reviewsHTML = reviews
+          .map(
+            (review) => `
+        <div class="flex-shrink-0 w-80 p-6 rounded-2xl" style="background: white; box-shadow: 0 4px 20px rgba(44, 24, 16, 0.08);">
+          <div class="flex items-center gap-1 mb-4">
+            ${Array(review.rating)
+              .fill("")
+              .map(
+                () => `
+              <svg class="w-5 h-5" fill="#C4956A" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            `,
+              )
+              .join("")}
+          </div>
+          <p class="mb-4" style="color: var(--color-mocha);">"${review.text}"</p>
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${review.avatar}</span>
+            <div>
+              <p class="font-medium" style="color: var(--color-espresso);">${review.name}</p>
+              <p class="text-sm" style="color: var(--color-mocha);">${review.location}</p>
+            </div>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        // Duplicate for infinite scroll
+        track.innerHTML = reviewsHTML + reviewsHTML;
+      }
+
+      // =====================
+      // Subscription Functions
+      // =====================
+
+      function selectSubscription(plan) {
+        const planNames = {
+          starter: "Starter",
+          lover: "Coffee Lover",
+          connoisseur: "Connoisseur",
+        };
+        showToast(`Demo: ${planNames[plan]} subscription selected!`);
+      }
+
+      // =====================
+      // Form Handlers
+      // =====================
+
+      function handleNewsletter(e) {
+        e.preventDefault();
+        const email = document.getElementById("newsletter-email").value;
+        document.getElementById("newsletter-email").value = "";
+        showToast("Thanks for subscribing! Check your inbox.");
+      }
+
+      function handleContact(e) {
+        e.preventDefault();
+        document.getElementById("contact-form").reset();
+        showToast("Message sent! We'll get back to you soon.");
+      }
+
+      // =====================
+      // UI Functions
+      // =====================
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").textContent = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      function openSearch() {
+        showToast("Search functionality would open here!");
+      }
+
+      function toggleMobileMenu() {
+        document.getElementById("mobile-menu").classList.toggle("show");
+      }
+
+      // =====================
+      // 3D Bag Interaction
+      // =====================
+
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let rotateX = 10;
+      let rotateY = 0;
+
+      function startDrag(e) {
+        isDragging = true;
+        const event = e.touches ? e.touches[0] : e;
+        startX = event.clientX;
+        startY = event.clientY;
+      }
+
+      function onDrag(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+
+        const event = e.touches ? e.touches[0] : e;
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+
+        rotateY = Math.max(-30, Math.min(30, deltaX * 0.5));
+        rotateX = Math.max(-15, Math.min(25, 10 - deltaY * 0.3));
+
+        const wrapper = document.getElementById("bag-wrapper");
+        if (wrapper) {
+          wrapper.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+        }
+      }
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const wrapper = document.getElementById("bag-wrapper");
+        if (wrapper) {
+          wrapper.style.transition = "transform 0.5s ease-out";
+          wrapper.style.transform = "rotateY(0deg) rotateX(10deg)";
+
+          setTimeout(() => {
+            wrapper.style.transition = "";
+          }, 500);
+        }
+      }
+
+      // =====================
+      // Scroll Animations
+      // =====================
+
+      function setupScrollAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          },
+        );
+
+        document.querySelectorAll(".fade-up").forEach((el) => {
+          observer.observe(el);
+        });
+      }
+
+      function setupNavScroll() {
+        const nav = document.getElementById("main-nav");
+        let lastScroll = 0;
+
+        window.addEventListener("scroll", () => {
+          const currentScroll = window.scrollY;
+
+          if (currentScroll > 100) {
+            nav.style.background = "rgba(247, 243, 238, 0.95)";
+            nav.style.backdropFilter = "blur(10px)";
+            nav.style.boxShadow = "0 4px 20px rgba(44, 24, 16, 0.1)";
+          } else {
+            nav.style.background = "transparent";
+            nav.style.backdropFilter = "none";
+            nav.style.boxShadow = "none";
+          }
+
+          lastScroll = currentScroll;
+        });
+      }
+
+      // =====================
+      // Initialize App
+      // =====================
+
+      initializeApp();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9c92696b03d65456',t:'MTc3MDI5NDU1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
